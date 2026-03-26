@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}PnL — Dashboard{% endblock %}
+
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">Profit & Loss — 2026</h1>
+<div class="overflow-x-auto">
+    <table class="table table-zebra">
+        <thead>
+            <tr>
+                <th>Month</th>
+                <th class="text-right">Revenue</th>
+                <th class="text-right">Expenses</th>
+                <th class="text-right">PnL</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in rows %}
+            <tr>
+                <td>{{ row.month }}</td>
+                <td class="text-right">${{ "{:,.0f}".format(row.revenue | float) }}</td>
+                <td class="text-right">${{ "{:,.0f}".format(row.expenses | float) }}</td>
+                <td class="text-right {{ 'text-success' if row.pnl | float > 0 else 'text-error' }}">
+                    ${{ "{:,.0f}".format(row.pnl | float) }}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

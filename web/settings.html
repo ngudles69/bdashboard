@@ -1,0 +1,204 @@
+{% extends "base.html" %}
+
+{% block title %}Design Sojourn — Settings{% endblock %}
+{% block nav_settings %}active{% endblock %}
+{% block page_title %}Settings{% endblock %}
+
+{% block content %}
+<div style="max-width:40rem;">
+
+    <!-- Appearance -->
+    <div class="ds-panel" style="margin-bottom:1.5rem;">
+        <div class="ds-panel-header">
+            <span class="ds-panel-title">Appearance</span>
+        </div>
+        <div class="ds-panel-body">
+            <!-- Background Color -->
+            <div style="margin-bottom:1.5rem;">
+                <label style="font-size:0.8rem; color:rgba(255,255,255,0.5); display:block; margin-bottom:0.5rem;">Background Color</label>
+                <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
+                    <!-- Preset swatches -->
+                    <button class="color-swatch" onclick="setBgColor('#0b0b1e')" style="background:#0b0b1e;" title="Default Navy"></button>
+                    <button class="color-swatch" onclick="setBgColor('#0a1628')" style="background:#0a1628;" title="Deep Blue"></button>
+                    <button class="color-swatch" onclick="setBgColor('#1a0a2e')" style="background:#1a0a2e;" title="Purple"></button>
+                    <button class="color-swatch" onclick="setBgColor('#0e1a0e')" style="background:#0e1a0e;" title="Forest"></button>
+                    <button class="color-swatch" onclick="setBgColor('#1a1210')" style="background:#1a1210;" title="Dark Brown"></button>
+                    <button class="color-swatch" onclick="setBgColor('#1a0a0a')" style="background:#1a0a0a;" title="Dark Red"></button>
+                    <button class="color-swatch" onclick="setBgColor('#0a1a1a')" style="background:#0a1a1a;" title="Teal"></button>
+                    <button class="color-swatch" onclick="setBgColor('#111111')" style="background:#111111;" title="Charcoal"></button>
+                    <button class="color-swatch" onclick="setBgColor('#000000')" style="background:#000000;" title="Black"></button>
+                    <!-- Custom picker -->
+                    <div style="position:relative;">
+                        <input type="color" id="bg-color-picker" value="#0b0b1e"
+                               onchange="setBgColor(this.value)"
+                               style="width:2rem; height:2rem; border:none; border-radius:0.4rem; cursor:pointer; background:transparent;">
+                        <span style="font-size:0.65rem; color:rgba(255,255,255,0.3); position:absolute; bottom:-1rem; left:0;">Custom</span>
+                    </div>
+                </div>
+                <div style="margin-top:1rem; font-size:0.7rem; color:rgba(255,255,255,0.3);">
+                    Current: <code id="current-bg-display" style="color:rgba(255,255,255,0.5);">#0b0b1e</code>
+                </div>
+            </div>
+
+            <!-- Panel Opacity -->
+            <div style="margin-bottom:1.5rem;">
+                <label style="font-size:0.8rem; color:rgba(255,255,255,0.5); display:block; margin-bottom:0.5rem;">Panel Opacity</label>
+                <div style="display:flex; align-items:center; gap:1rem;">
+                    <input type="range" id="panel-opacity" min="0" max="100" value="55"
+                           oninput="setPanelOpacity(this.value)"
+                           style="flex:1; accent-color:#7c5cfc;">
+                    <span id="opacity-display" style="font-size:0.75rem; color:rgba(255,255,255,0.5); width:3rem; text-align:right;">55%</span>
+                </div>
+            </div>
+
+            <!-- Card Glow -->
+            <div style="margin-bottom:1.5rem;">
+                <label style="font-size:0.8rem; color:rgba(255,255,255,0.5); display:flex; align-items:center; gap:0.75rem; cursor:pointer;">
+                    <input type="checkbox" id="glow-toggle" onchange="toggleGlow(this.checked)"
+                           style="accent-color:#7c5cfc; width:1rem; height:1rem; cursor:pointer;">
+                    Card Glow Effect
+                </label>
+                <div style="font-size:0.65rem; color:rgba(255,255,255,0.25); margin-top:0.3rem; margin-left:1.75rem;">Adds a subtle colored glow to cards and panels</div>
+            </div>
+
+            <!-- Reset -->
+            <button onclick="resetAppearance()"
+                    style="font-size:0.75rem; color:rgba(255,255,255,0.4); background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:0.4rem; padding:0.4rem 0.8rem; cursor:pointer; transition:all 0.2s;"
+                    onmouseover="this.style.background='rgba(255,255,255,0.08)'" onmouseout="this.style.background='rgba(255,255,255,0.04)'">
+                Reset to Default
+            </button>
+        </div>
+    </div>
+
+    <!-- Server Info -->
+    <div class="ds-panel" style="margin-bottom:1.5rem;">
+        <div class="ds-panel-header">
+            <span class="ds-panel-title">Server Information</span>
+        </div>
+        <div class="ds-panel-body">
+            <div id="server-info" hx-get="/status" hx-trigger="load" hx-swap="innerHTML">
+                <span style="font-size:0.75rem; color:rgba(255,255,255,0.3);">Loading...</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data Paths (from config.json) -->
+    <div class="ds-panel">
+        <div class="ds-panel-header">
+            <span class="ds-panel-title">Data Paths</span>
+            <span style="font-size:0.6rem; color:rgba(255,255,255,0.2);">config.json</span>
+        </div>
+        <div class="ds-panel-body">
+            <div style="font-size:0.7rem; color:rgba(255,255,255,0.3); margin-bottom:0.75rem;">
+                Edit <code style="color:rgba(255,255,255,0.5);">dashboard/config.json</code> to change folder locations. Restart server after changes.
+            </div>
+            <table class="ds-table">
+                <thead><tr><th>Key</th><th>Path</th><th></th></tr></thead>
+                <tbody>
+                    {% for key, resolved in config_paths.items() %}
+                    <tr>
+                        <td style="color:rgba(255,255,255,0.5); width:8rem;">{{ key }}</td>
+                        <td style="font-size:0.75rem; font-family:monospace; color:rgba(255,255,255,0.6);">{{ resolved }}</td>
+                        <td style="width:3rem; text-align:right;">
+                            <a href="#" onclick="openFolder('{{ key }}'); return false;"
+                               style="color:#a78bfa; text-decoration:none; font-size:0.7rem;" title="Open in Explorer">open</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // ── Appearance settings (persisted in localStorage) ──
+    function setBgColor(color) {
+        document.body.style.background = color;
+        document.getElementById('bg-color-picker').value = color;
+        document.getElementById('current-bg-display').textContent = color;
+        localStorage.setItem('ds-bg-color', color);
+        if (window.dsToast) window.dsToast('Background updated', 'success');
+    }
+
+    function setPanelOpacity(val) {
+        const alpha = val / 100;
+        document.documentElement.style.setProperty('--panel-alpha', alpha);
+        document.getElementById('opacity-display').textContent = val + '%';
+        localStorage.setItem('ds-panel-opacity', val);
+        // Update all panels and cards
+        document.querySelectorAll('.ds-panel, .scard, .stat-card, .right-card').forEach(function(el) {
+            el.style.background = 'rgba(21,21,56,' + alpha + ')';
+        });
+    }
+
+    function resetAppearance() {
+        localStorage.removeItem('ds-bg-color');
+        localStorage.removeItem('ds-panel-opacity');
+        document.body.style.background = '#0b0b1e';
+        document.getElementById('bg-color-picker').value = '#0b0b1e';
+        document.getElementById('current-bg-display').textContent = '#0b0b1e';
+        document.getElementById('panel-opacity').value = 55;
+        document.getElementById('opacity-display').textContent = '55%';
+        document.querySelectorAll('.ds-panel, .scard, .right-card').forEach(function(el) {
+            el.style.background = '';
+        });
+        if (window.dsToast) window.dsToast('Reset to defaults', 'info');
+    }
+
+    function adjustBrightness(hex, amt) {
+        hex = hex.replace('#', '');
+        var r = Math.max(0, Math.min(255, parseInt(hex.substr(0,2),16) + amt));
+        var g = Math.max(0, Math.min(255, parseInt(hex.substr(2,2),16) + amt));
+        var b = Math.max(0, Math.min(255, parseInt(hex.substr(4,2),16) + amt));
+        return '#' + [r,g,b].map(function(c) { return c.toString(16).padStart(2,'0'); }).join('');
+    }
+
+    function toggleGlow(on) {
+        if (on) {
+            document.body.classList.add('glow-on');
+            localStorage.setItem('ds-glow', '1');
+        } else {
+            document.body.classList.remove('glow-on');
+            localStorage.removeItem('ds-glow');
+        }
+        if (window.dsToast) window.dsToast(on ? 'Glow enabled' : 'Glow disabled', 'success');
+    }
+
+    // ── Format server status JSON ──
+    document.body.addEventListener('htmx:afterSwap', function(evt) {
+        if (evt.detail.target.id === 'server-info') {
+            try {
+                var data = JSON.parse(evt.detail.target.textContent);
+                var html = '<table class="ds-table"><tbody>';
+                Object.entries(data).forEach(function(pair) {
+                    var val = Array.isArray(pair[1]) ? (pair[1].length ? pair[1].join(', ') : 'None') : pair[1];
+                    html += '<tr><td style="color:rgba(255,255,255,0.5); width:10rem;">' + pair[0] + '</td><td style="font-size:0.8rem;">' + val + '</td></tr>';
+                });
+                html += '</tbody></table>';
+                evt.detail.target.innerHTML = html;
+            } catch(e) {}
+        }
+    });
+
+    // ── Restore saved settings ──
+    (function() {
+        var savedBg = localStorage.getItem('ds-bg-color');
+        if (savedBg) {
+            document.getElementById('bg-color-picker').value = savedBg;
+            document.getElementById('current-bg-display').textContent = savedBg;
+        }
+        if (localStorage.getItem('ds-glow')) {
+            document.getElementById('glow-toggle').checked = true;
+        }
+        var savedOpacity = localStorage.getItem('ds-panel-opacity');
+        if (savedOpacity) {
+            document.getElementById('panel-opacity').value = savedOpacity;
+            document.getElementById('opacity-display').textContent = savedOpacity + '%';
+        }
+    })();
+</script>
+{% endblock %}

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Design Sojourn{% endblock %}</title>
+
+    <!-- Favicon (inline SVG) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%237c5cfc'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='system-ui' font-weight='700' font-size='14'>DS</text></svg>">
+
+    <!-- Tailwind CSS v3 CDN (compatible with DaisyUI v4) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- DaisyUI v4 -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4/dist/full.min.css" rel="stylesheet">
+
+    <!-- HTMX -->
+    <script src="https://unpkg.com/htmx.org@2"></script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+
+    <!-- App styles (MUST come after Tailwind/DaisyUI to override) -->
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <div class="layout-wrapper">
+
+        <!-- ═══ Left Sidebar ═══ -->
+        <aside class="sidebar">
+            <!-- Brand -->
+            <div class="sidebar-brand">
+                <a href="/">
+                    <div class="sidebar-brand-icon">DS</div>
+                    <span class="sidebar-brand-text">Design Sojourn</span>
+                </a>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="sidebar-nav">
+                <div class="sidebar-section">General</div>
+                <a href="/" class="sidebar-link {% block nav_overview %}{% endblock %}">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/>
+                    </svg>
+                    Overview
+                </a>
+
+                <div class="sidebar-section">Work</div>
+                <a href="/projects" class="sidebar-link {% block nav_projects %}{% endblock %}">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z"/>
+                    </svg>
+                    Projects
+                </a>
+                <a href="/ventures" class="sidebar-link {% block nav_ventures %}{% endblock %}">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 006.16-12.12A14.98 14.98 0 009.631 8.41m5.96 5.96a14.926 14.926 0 01-5.841 2.58m-.119-8.54a6 6 0 00-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 00-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 01-2.448-2.448 14.9 14.9 0 01.06-.312m-2.24 2.39a4.493 4.493 0 00-1.757 4.306 4.493 4.493 0 004.306-1.758M16.5 9a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"/>
+                    </svg>
+                    Ventures
+                </a>
+                <a href="/interviews" class="sidebar-link {% block nav_interviews %}{% endblock %}">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/>
+                    </svg>
+                    Interviews
+                </a>
+
+                <div class="sidebar-section">Finance</div>
+                <a href="/pnl" class="sidebar-link {% block nav_pnl %}{% endblock %}">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/>
+                    </svg>
+                    PnL
+                </a>
+
+                <div class="sidebar-section">System</div>
+                <a href="/status" class="sidebar-link {% block nav_status %}{% endblock %}">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
+                    </svg>
+                    Status
+                </a>
+                <a href="/settings" class="sidebar-link {% block nav_settings %}{% endblock %}">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                    Settings
+                </a>
+            </nav>
+
+            <!-- Server status (bottom of sidebar) -->
+            <div style="padding:0.75rem; border-top:1px solid rgba(255,255,255,0.04);">
+                <div id="sidebar-server-status" hx-get="/status-widget" hx-trigger="load, every 30s" hx-swap="innerHTML"
+                     style="font-size:0.75rem;">
+                    <div style="display:flex;align-items:center;gap:0.4rem;">
+                        <span class="status-online"></span>
+                        <span style="color:rgba(255,255,255,0.5);">Loading...</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar footer -->
+            <div class="sidebar-footer">
+                Design Sojourn &copy; 2026
+            </div>
+        </aside>
+
+        <!-- ═══ Main Area ═══ -->
+        <div class="main-area">
+
+            <!-- Top Header -->
+            <header class="top-header">
+                <div class="header-welcome">
+                    <span class="header-welcome-name">{% block page_title %}Dashboard{% endblock %}</span>
+                </div>
+
+                <div class="header-search">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+                    </svg>
+                    <input type="text" placeholder="Search...">
+                </div>
+
+                <div class="header-actions">
+                    <span class="header-clock" id="header-clock"></span>
+
+                    <!-- Notification bell -->
+                    <div class="header-icon-btn" title="Notifications">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"/>
+                        </svg>
+                        <span class="notif-dot"></span>
+                    </div>
+
+                    <!-- Status dot -->
+                    <div class="header-icon-btn" title="Server status"
+                         hx-get="/header-status-dot" hx-trigger="load, every 30s" hx-target="#header-status-dot" hx-swap="innerHTML">
+                        <span id="header-status-dot">
+                            <span class="status-online"></span>
+                        </span>
+                    </div>
+
+                    <!-- Avatar -->
+                    <div class="header-avatar" title="Profile">
+                        B
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content + Right Sidebar -->
+            <div class="content-area">
+                <!-- Main Content -->
+                <main class="main-content">
+                    {% block content %}{% endblock %}
+                </main>
+
+                <!-- Right Sidebar -->
+                <aside class="right-sidebar">
+                    {% block right_sidebar %}
+                    <!-- Markets (Live) -->
+                    <div class="right-section-title">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"/>
+                        </svg>
+                        Markets
+                    </div>
+                    <div class="right-card" id="right-market-widget">
+                        <div style="display:flex; flex-direction:column; gap:0.35rem;">
+                            <div class="mkt-row"><span class="mkt-label">S&P 500</span><span class="mkt-val" id="mkt-sp500">—</span></div>
+                            <div class="mkt-row"><span class="mkt-label">STI (SGX)</span><span class="mkt-val" id="mkt-sti">—</span></div>
+                            <div class="mkt-row"><span class="mkt-label">Gold</span><span class="mkt-val" id="mkt-gold">—</span></div>
+                            <div class="mkt-row"><span class="mkt-label">BTC</span><span class="mkt-val" id="mkt-btc">—</span></div>
+                        </div>
+                        <div style="margin-top:0.5rem; font-size:0.55rem; color:rgba(255,255,255,0.15); text-align:right;">Live · 10s refresh</div>
+                    </div>
+
+                    <!-- Key Events -->
+                    <div class="right-section-title" style="margin-top:1.25rem;">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/>
+                        </svg>
+                        Key Events
+                    </div>
+                    <div class="right-card" id="key-events-widget"
+                         hx-get="/events-widget" hx-trigger="load, every 120s" hx-swap="innerHTML">
+                        <div style="font-size:0.75rem; color:rgba(255,255,255,0.2); text-align:center; padding:0.5rem;">
+                            No events scheduled
+                        </div>
+                    </div>
+
+                    <!-- TODOs -->
+                    <div class="right-section-title" style="margin-top:1.25rem;">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        Todos
+                    </div>
+                    <div class="right-card" id="todos-widget"
+                         hx-get="/todos-widget" hx-trigger="load, every 120s" hx-swap="innerHTML">
+                        <div style="font-size:0.75rem; color:rgba(255,255,255,0.2); text-align:center; padding:0.5rem;">
+                            All clear
+                        </div>
+                    </div>
+
+                    {% endblock %}
+                </aside>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Toast container -->
+    <div id="toast-container" style="position:fixed; bottom:1.5rem; right:1.5rem; z-index:9999; display:flex; flex-direction:column-reverse; gap:0.5rem; pointer-events:none;"></div>
+
+    <script src="/static/js/app.js"></script>
+    <script>
+        // ── Restore saved appearance ──
+        (function() {
+            var bg = localStorage.getItem('ds-bg-color');
+            if (bg) {
+                document.body.style.background = bg;
+            }
+            if (localStorage.getItem('ds-glow')) {
+                document.body.classList.add('glow-on');
+            }
+            var op = localStorage.getItem('ds-panel-opacity');
+            if (op) {
+                var alpha = op / 100;
+                document.querySelectorAll('.ds-panel, .scard, .right-card').forEach(function(el) {
+                    el.style.background = 'rgba(21,21,56,' + alpha + ')';
+                });
+            }
+        })();
+
+        // ── Clock ──
+        function updateClock() {
+            const el = document.getElementById('header-clock');
+            if (el) {
+                const now = new Date();
+                el.textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            }
+        }
+        updateClock();
+        setInterval(updateClock, 30000);
+
+        // ── Toast System ──
+        window.dsToast = function(message, type, duration) {
+            type = type || 'info';
+            duration = duration || 3500;
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+
+            const colors = {
+                success: { bg: 'rgba(34,197,94,0.15)', border: 'rgba(34,197,94,0.3)', text: '#4ade80', icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>' },
+                error:   { bg: 'rgba(239,68,68,0.15)', border: 'rgba(239,68,68,0.3)', text: '#f87171', icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/></svg>' },
+                warning: { bg: 'rgba(245,158,11,0.15)', border: 'rgba(245,158,11,0.3)', text: '#fbbf24', icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/></svg>' },
+                info:    { bg: 'rgba(59,130,246,0.15)', border: 'rgba(59,130,246,0.3)', text: '#60a5fa', icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"/></svg>' },
+            };
+            const c = colors[type] || colors.info;
+
+            const toast = document.createElement('div');
+            toast.style.cssText = 'pointer-events:auto; display:flex; align-items:center; gap:0.6rem; padding:0.7rem 1rem; border-radius:0.625rem; font-size:0.8rem; font-family:Inter,system-ui,sans-serif; max-width:22rem; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); box-shadow:0 8px 32px rgba(0,0,0,0.4); transform:translateX(120%); transition:transform 0.3s cubic-bezier(0.16,1,0.3,1), opacity 0.3s;';
+            toast.style.background = c.bg;
+            toast.style.border = '1px solid ' + c.border;
+            toast.style.color = c.text;
+
+            toast.innerHTML = c.icon + '<span style="color:rgba(255,255,255,0.8);">' + message + '</span>';
+
+            container.appendChild(toast);
+            requestAnimationFrame(function() {
+                requestAnimationFrame(function() {
+                    toast.style.transform = 'translateX(0)';
+                });
+            });
+
+            setTimeout(function() {
+                toast.style.transform = 'translateX(120%)';
+                toast.style.opacity = '0';
+                setTimeout(function() { toast.remove(); }, 350);
+            }, duration);
+        };
+
+        // ── HTMX toast integration ──
+        document.body.addEventListener('htmx:afterSwap', function(evt) {
+            // Auto-toast on HTMX errors
+        });
+        document.body.addEventListener('htmx:responseError', function(evt) {
+            window.dsToast('Request failed: ' + evt.detail.xhr.status, 'error');
+        });
+        // ── Live Market Data (right sidebar) ──
+        async function fetchMarket() {
+            try {
+                const resp = await fetch('/api/market');
+                if (!resp.ok) return;
+                const data = await resp.json();
+                const fmt = (n) => n >= 1000 ? n.toLocaleString('en-US', {maximumFractionDigits:2}) : n.toFixed(2);
+                Object.entries(data).forEach(([key, d]) => {
+                    const el = document.getElementById('mkt-' + key);
+                    if (el && d) {
+                        const sign = d.up ? '+' : '';
+                        el.textContent = fmt(d.price) + '  ' + sign + d.change_pct + '%';
+                        el.style.color = d.up ? '#4ade80' : '#f87171';
+                    }
+                });
+            } catch(e) { /* silently retry next cycle */ }
+        }
+        fetchMarket();
+        setInterval(fetchMarket, 10000);
+    </script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

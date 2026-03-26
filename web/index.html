@@ -1,0 +1,413 @@
+{% extends "base.html" %}
+
+{% block title %}Design Sojourn — Dashboard{% endblock %}
+{% block nav_overview %}active{% endblock %}
+{% block page_title %}Overview{% endblock %}
+
+{% block content %}
+<!-- ═══ Row 1: Compact Summary Cards ═══ -->
+<div style="display:grid; grid-template-columns:repeat(6, 1fr); gap:0.75rem; margin-bottom:1.5rem;">
+
+    <!-- Todos -->
+    <div class="scard amber">
+        <div class="scard-top">
+            <span class="scard-label">Open Todos</span>
+            <span class="scard-value" style="margin:0;">{{ stats.open_todos }}</span>
+            <div class="scard-icon amber">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+        </div>
+        <div style="margin-top:0.3rem; display:flex; flex-direction:column; gap:0.2rem;">
+            {% for t in todos[:3] %}
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.65rem;">
+                <span style="color:rgba(255,255,255,0.5); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:70%;">{{ t.task }}</span>
+                {% if t.overdue %}<span class="ds-badge ds-badge-error" style="font-size:0.5rem; padding:0.05rem 0.35rem;">overdue</span>
+                {% else %}<span style="color:rgba(255,255,255,0.2); font-size:0.55rem;">{{ t.due or '' }}</span>{% endif %}
+            </div>
+            {% endfor %}
+            {% if todos|length > 3 %}
+            <a href="#todos-section" style="font-size:0.6rem; color:#fbbf24; text-decoration:none; margin-top:0.1rem;">more &rarr;</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Projects -->
+    <div class="scard violet">
+        <div class="scard-top">
+            <span class="scard-label">Projects</span>
+            <span class="scard-value" style="margin:0;">{{ stats.projects }}</span>
+            <div class="scard-icon violet">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z"/></svg>
+            </div>
+        </div>
+        <div style="margin-top:0.3rem; display:flex; flex-direction:column; gap:0.15rem;">
+            {% for p in projects[:3] %}
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.65rem;">
+                <span style="color:rgba(255,255,255,0.5);">{{ p.name.split(' ')[0] }}</span>
+                <span class="ds-badge {{ 'ds-badge-success' if p.status == 'on-track' else 'ds-badge-warning' if p.status == 'at-risk' else 'ds-badge-error' }}" style="font-size:0.55rem; padding:0.1rem 0.4rem;">{{ p.status }}</span>
+            </div>
+            {% endfor %}
+            {% if projects|length > 3 %}
+            <a href="/projects" style="font-size:0.6rem; color:#a78bfa; text-decoration:none; margin-top:0.1rem;">more &rarr;</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Themos -->
+    <div class="scard emerald">
+        <div class="scard-top">
+            <span class="scard-label">Themos</span>
+            <div class="scard-icon emerald">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 006.16-12.12A14.98 14.98 0 009.631 8.41m5.96 5.96a14.926 14.926 0 01-5.841 2.58m-.119-8.54a6 6 0 00-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 00-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 01-2.448-2.448 14.9 14.9 0 01.06-.312m-2.24 2.39a4.493 4.493 0 00-1.757 4.306 4.493 4.493 0 004.306-1.758M16.5 9a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"/></svg>
+            </div>
+        </div>
+        <div style="text-align:center; margin-top:0.25rem;">
+            <div class="scard-value">{{ stats.ventures }}</div>
+            <div class="scard-sub">{{ stats.themos_active }} active · {{ stats.themos_due }} planning</div>
+        </div>
+    </div>
+
+    <!-- Risks -->
+    <div class="scard rose">
+        <div class="scard-top">
+            <span class="scard-label">Open Risks</span>
+            <div class="scard-icon rose">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/></svg>
+            </div>
+        </div>
+        <div style="text-align:center; margin-top:0.25rem;">
+            <div class="scard-value" style="font-size:2.75rem;">{{ stats.risks }}</div>
+            <div class="scard-sub">{{ stats.high_risks }} high · {{ stats.medium_risks }} med</div>
+        </div>
+    </div>
+
+    <!-- Interviews / Candidates -->
+    <div class="scard blue">
+        <div class="scard-top">
+            <span class="scard-label">Interviews</span>
+            <span class="scard-value" style="margin:0;">{{ interviews|length }}</span>
+            <div class="scard-icon blue">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/></svg>
+            </div>
+        </div>
+        <div style="margin-top:0.3rem; display:flex; flex-direction:column; gap:0.15rem;">
+            {% for i in interviews[:3] %}
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.65rem;">
+                <span style="color:rgba(255,255,255,0.5);">{{ i.name }}</span>
+                <span class="ds-badge ds-badge-info" style="font-size:0.55rem; padding:0.1rem 0.4rem;">{{ i.stage }}</span>
+            </div>
+            {% endfor %}
+            {% if interviews|length > 3 %}
+            <a href="/interviews" style="font-size:0.6rem; color:#60a5fa; text-decoration:none; margin-top:0.1rem;">more &rarr;</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- TBD -->
+    <div class="scard" style="border-style:dashed; border-color:rgba(255,255,255,0.08);">
+        <div class="scard-top">
+            <span class="scard-label">TBD</span>
+            <div class="scard-icon" style="background:rgba(255,255,255,0.05); color:rgba(255,255,255,0.2);">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+            </div>
+        </div>
+        <div class="scard-value" style="color:rgba(255,255,255,0.15);">—</div>
+        <div class="scard-sub" style="color:rgba(255,255,255,0.1);">Coming soon</div>
+    </div>
+</div>
+
+
+<!-- ═══ Row 2: Charts — Activity + Project Health ═══ -->
+<div style="display:grid; grid-template-columns:1fr 20rem; gap:1rem; margin-bottom:1.5rem;">
+
+    <!-- Activity Chart -->
+    <div class="ds-panel">
+        <div class="ds-panel-header">
+            <span class="ds-panel-title">Activity Summary</span>
+            <span class="ds-badge ds-badge-violet">2026</span>
+        </div>
+        <div class="ds-panel-body">
+            <div class="chart-container">
+                <canvas id="activityChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Project Health Donut -->
+    <div class="ds-panel">
+        <div class="ds-panel-header">
+            <span class="ds-panel-title">Project Health</span>
+        </div>
+        <div class="ds-panel-body" style="display:flex; flex-direction:column; align-items:center;">
+            <div style="position:relative; width:170px; height:170px;">
+                <canvas id="statusDonut"></canvas>
+                <div class="donut-center">
+                    <div class="donut-center-value">{{ stats.projects }}</div>
+                    <div class="donut-center-label">Total</div>
+                </div>
+            </div>
+            <div class="chart-legend" style="justify-content:center; margin-top:1rem;">
+                <div class="chart-legend-item"><span class="chart-legend-dot" style="background:#7c5cfc;"></span>On Track</div>
+                <div class="chart-legend-item"><span class="chart-legend-dot" style="background:#f59e0b;"></span>At Risk</div>
+                <div class="chart-legend-item"><span class="chart-legend-dot" style="background:#ef4444;"></span>Blocked</div>
+                <div class="chart-legend-item"><span class="chart-legend-dot" style="background:#22c55e;"></span>Done</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- ═══ Row 3: Projects Table + Interview Pipeline ═══ -->
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1.5rem;">
+
+    <!-- Projects -->
+    <div class="ds-panel">
+        <div class="ds-panel-header">
+            <span class="ds-panel-title">Projects</span>
+            <span class="ds-badge ds-badge-violet">{{ projects|length }} active</span>
+        </div>
+        <div class="ds-panel-body no-pad">
+            {% if projects %}
+            <table class="ds-table">
+                <thead><tr><th>Project</th><th>Owner</th><th>Status</th><th>Todos</th><th>Risks</th></tr></thead>
+                <tbody>
+                    {% for p in projects %}
+                    <tr>
+                        <td style="font-weight:500;">
+                            <a href="#" onclick="openFolder('{{ p.folder }}'); return false;"
+                               style="color:#a78bfa; text-decoration:none; border-bottom:1px dotted rgba(167,139,250,0.3);">{{ p.name }}</a>
+                        </td>
+                        <td>{{ p.owner or '—' }}</td>
+                        <td>
+                            <span class="ds-badge {{ 'ds-badge-success' if p.status == 'on-track' else 'ds-badge-warning' if p.status == 'at-risk' else 'ds-badge-error' }}">
+                                {{ p.status }}
+                            </span>
+                        </td>
+                        <td>{{ p.todo_count }}</td>
+                        <td>{{ p.risk_count }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="empty-state"><p>No projects yet</p></div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Candidates Pipeline (reads from candidates/ folder) -->
+    <div class="ds-panel">
+        <div class="ds-panel-header">
+            <span class="ds-panel-title">Candidate Pipeline</span>
+            <span class="ds-badge ds-badge-info">{{ interviews|length }}</span>
+        </div>
+        <div class="ds-panel-body no-pad">
+            {% if interviews %}
+            <table class="ds-table">
+                <thead><tr><th>Candidate</th><th>Role</th><th>Stage</th><th>Next Step</th></tr></thead>
+                <tbody>
+                    {% for i in interviews %}
+                    <tr>
+                        <td style="font-weight:500;">
+                            <a href="#" onclick="openFolder('candidates/{{ i.name }}'); return false;"
+                               style="color:#60a5fa; text-decoration:none; border-bottom:1px dotted rgba(96,165,250,0.3);">{{ i.name }}</a>
+                        </td>
+                        <td>{{ i.role }}</td>
+                        <td><span class="ds-badge ds-badge-neutral">{{ i.stage }}</span></td>
+                        <td style="font-size:0.75rem; color:rgba(255,255,255,0.5);">{{ i.next_step }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="empty-state"><p>No candidates in pipeline</p></div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+
+<!-- ═══ Row 4: Upcoming Todos + Ventures ═══ -->
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1.5rem;">
+
+    <!-- Upcoming Todos -->
+    <div class="ds-panel">
+        <div class="ds-panel-header">
+            <span class="ds-panel-title">Upcoming Todos</span>
+            <span class="ds-badge ds-badge-warning">{{ todos|length }}</span>
+        </div>
+        <div class="ds-panel-body no-pad">
+            {% if todos %}
+            <table class="ds-table">
+                <thead><tr><th>Task</th><th>Project</th><th>Due</th><th></th></tr></thead>
+                <tbody>
+                    {% for t in todos %}
+                    <tr>
+                        <td style="color:rgba(255,255,255,0.85);">{{ t.task }}</td>
+                        <td>{{ t.project_name }}</td>
+                        <td style="font-size:0.75rem; white-space:nowrap;">{{ t.due or '—' }}</td>
+                        <td>
+                            {% if t.overdue %}<span class="ds-badge ds-badge-error">overdue</span>{% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="empty-state"><p>All clear</p></div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Ventures (Themos) -->
+    <div class="ds-panel">
+        <div class="ds-panel-header">
+            <span class="ds-panel-title">Themos Ventures</span>
+            <span class="ds-badge ds-badge-success">{{ ventures|length }}</span>
+        </div>
+        <div class="ds-panel-body no-pad">
+            {% if ventures %}
+            <table class="ds-table">
+                <thead><tr><th>Venture</th><th>Owner</th><th>Status</th></tr></thead>
+                <tbody>
+                    {% for v in ventures %}
+                    <tr>
+                        <td style="color:rgba(255,255,255,0.85); font-weight:500;">{{ v.name }}</td>
+                        <td>{{ v.owner or '—' }}</td>
+                        <td><span class="ds-badge {{ 'ds-badge-success' if v.status == 'active' else 'ds-badge-neutral' }}">{{ v.status }}</span></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="empty-state"><p>No ventures yet</p></div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+
+<!-- ═══ Row 5: Recent Activity ═══ -->
+<div class="ds-panel" style="margin-bottom:1.5rem;">
+    <div class="ds-panel-header">
+        <span class="ds-panel-title">Recent Activity</span>
+    </div>
+    <div class="ds-panel-body no-pad">
+        {% if meetings %}
+        <table class="ds-table">
+            <thead><tr><th>Date</th><th>Project</th><th>Summary</th></tr></thead>
+            <tbody>
+                {% for m in meetings %}
+                <tr>
+                    <td style="font-size:0.75rem; white-space:nowrap; width:6rem;">{{ m.date }}</td>
+                    <td style="font-weight:500; color:rgba(255,255,255,0.75);">{{ m.project_name }}</td>
+                    <td>{{ m.content }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="empty-state"><p>No recent activity</p></div>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+
+    // ── Activity Line Chart ──
+    const activityCtx = document.getElementById('activityChart');
+    if (activityCtx) {
+        const ctx = activityCtx.getContext('2d');
+        const gradient = ctx.createLinearGradient(0, 0, 0, 250);
+        gradient.addColorStop(0, 'rgba(124, 92, 252, 0.25)');
+        gradient.addColorStop(1, 'rgba(124, 92, 252, 0)');
+
+        new Chart(activityCtx, {
+            type: 'line',
+            data: {
+                labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+                datasets: [{
+                    label: 'Activity',
+                    data: [12, 19, 14, 25, 22, 38, 32, 28, 35, 42, 38, 45],
+                    borderColor: '#7c5cfc',
+                    backgroundColor: gradient,
+                    borderWidth: 2,
+                    fill: true,
+                    tension: 0.4,
+                    pointRadius: 0,
+                    pointHoverRadius: 5,
+                    pointHoverBackgroundColor: '#7c5cfc',
+                    pointHoverBorderColor: '#fff',
+                    pointHoverBorderWidth: 2,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: { intersect: false, mode: 'index' },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: 'rgba(21,21,56,0.95)',
+                        titleColor: '#fff',
+                        bodyColor: 'rgba(255,255,255,0.7)',
+                        borderColor: 'rgba(124,92,252,0.3)',
+                        borderWidth: 1,
+                        cornerRadius: 8,
+                        padding: 12,
+                        displayColors: false,
+                    }
+                },
+                scales: {
+                    x: { grid: { color: 'rgba(255,255,255,0.03)', drawBorder: false }, ticks: { color: 'rgba(255,255,255,0.25)', font: { size: 11 } }, border: { display: false } },
+                    y: { grid: { color: 'rgba(255,255,255,0.03)', drawBorder: false }, ticks: { color: 'rgba(255,255,255,0.25)', font: { size: 11 } }, border: { display: false }, beginAtZero: true }
+                }
+            }
+        });
+    }
+
+    // ── Project Health Donut ──
+    const donutCtx = document.getElementById('statusDonut');
+    if (donutCtx) {
+        new Chart(donutCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['On Track', 'At Risk', 'Blocked', 'Done'],
+                datasets: [{
+                    data: [{{ stats.on_track }}, {{ stats.at_risk }}, {{ stats.blocked }}, {{ stats.done }}],
+                    backgroundColor: ['#7c5cfc', '#f59e0b', '#ef4444', '#22c55e'],
+                    borderWidth: 0,
+                    spacing: 3,
+                    borderRadius: 4,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '72%',
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: 'rgba(21,21,56,0.95)',
+                        titleColor: '#fff',
+                        bodyColor: 'rgba(255,255,255,0.7)',
+                        borderColor: 'rgba(255,255,255,0.1)',
+                        borderWidth: 1,
+                        cornerRadius: 8,
+                    }
+                }
+            }
+        });
+    }
+
+    // Show welcome toast
+    if (window.dsToast) {
+        window.dsToast('Dashboard loaded', 'success');
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,11 @@
+{
+    "server": {
+        "host": "localhost",
+        "port": 3030
+    },
+    "paths": {
+        "work": "../work",
+        "themos": "../themos",
+        "candidates": "../candidates"
+    }
+}
